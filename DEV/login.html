@@ -1,0 +1,66 @@
+<!--
+  login.html
+  Login-Seite für die Gefängnisverwaltung.
+  Enthält ein Login-Formular und eine Fehleranzeige bei falscher Anmeldung.
+  Das Design ist an styles.css angepasst.
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Einbindung des zentralen Stylesheets für das Login-Design -->
+    <link rel="stylesheet" href="./src/css/styles.css" />
+    <title>Login</title>
+    <script>
+      // Funktion, um Query-Parameter aus der URL zu lesen (z.B. Fehlernachricht)
+      function getParameterByName(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+      }
+
+      // Beim Laden der Seite: Prüfe auf Fehler-Parameter und zeige ggf. eine Fehlermeldung an
+      window.onload = function () {
+        const error = getParameterByName("error");
+        if (error) {
+          const messageDiv = document.createElement("p");
+          messageDiv.style.color = "red";
+          messageDiv.textContent = error;
+          // Fehlermeldung vor dem Login-Button einfügen
+          document
+            .getElementById("form")
+            .insertBefore(messageDiv, document.getElementById("btnLogin"));
+          // Höhe des Formulars anpassen, damit die Fehlermeldung Platz hat
+          document.getElementById("se").style.height = "245px";
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <div class="root">
+      <div class="formular" id="se">
+        <h1 id="anmelden">Anmelden</h1>
+        <!-- Login-Formular für Benutzername und Passwort -->
+        <form id="form" action="./login.php" method="post">
+          <label for="username" hidden>Benutzername</label>
+          <input
+            id="username"
+            type="text"
+            name="username"
+            placeholder="Benutzername"
+          /><br /><br />
+
+          <label for="password" hidden>Passwort</label>
+          <input
+            id="password"
+            type="password"
+            name="passwort"
+            placeholder="Passwort"
+          /><br /><br />
+
+          <button id="btnLogin" type="submit">Login</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

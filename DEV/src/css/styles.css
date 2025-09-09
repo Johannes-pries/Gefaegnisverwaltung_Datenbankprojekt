@@ -1,0 +1,81 @@
+/*
+ * styles.css (Login-Styles)
+ *
+ * Enthält das Design für das Login-Formular und die Login-Seite der Gefängnisverwaltung.
+ * Alle Farben, Abstände und Layouts sind auf ein modernes, klares Erscheinungsbild ausgelegt.
+ */
+
+body {
+  /* Setzt den Seitenhintergrund und entfernt Standardabstand */
+  margin: 0;
+  background-color: #f4f8ff;
+}
+
+.root {
+  /* Zentriert das Login-Formular vertikal und horizontal */
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background-color: #007bff; /* Blauer Hintergrund */
+}
+
+#anmelden {
+  /* Überschrift für das Login-Formular */
+  font-size: 1.5rem;
+  text-align: center;
+  color: #007bff;
+  margin-top: 0.2rem;
+}
+
+.formular {
+  /* Container für das Login-Formular */
+  height: 200px;
+  width: 300px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.1);
+}
+
+#form {
+  /* Zentriert das Formular im Container */
+  margin-right: auto;
+  margin-left: auto;
+}
+
+#username,
+#password {
+  /* Eingabefelder für Benutzername und Passwort */
+  width: calc(100% - 15px);
+  border-radius: 4px;
+  border: 1px solid #007bff;
+  height: 2rem;
+  padding-inline-start: 10px;
+  background: #f4f8ff;
+  color: #222;
+}
+
+#username:focus,
+#password:focus {
+  /* Fokus-Stil für Eingabefelder */
+  border-color: #0056b3;
+  outline: none;
+}
+
+#btnLogin {
+  /* Login-Button */
+  width: 100%;
+  background-color: #007bff;
+  color: #fff;
+  border-radius: 4px;
+  border: 1px solid #007bff;
+  height: 2rem;
+  transition: background-color 0.2s;
+  font-weight: bold;
+}
+
+#btnLogin:hover {
+  /* Hover-Effekt für Login-Button */
+  background-color: #0056b3;
+  cursor: pointer;
+}
